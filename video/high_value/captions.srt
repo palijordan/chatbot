@@ -1,0 +1,43 @@
+1
+00:00:00,000 --> 00:00:06,000
+High Value es una nueva solución pensada para nuestros usuarios de mayor valor en Mercado Libre.
+
+2
+00:00:06,000 --> 00:00:16,000
+Identificamos a estos usuarios como Active Buyer High: con actividad sostenida y 10 o más compras en los últimos 180 días.
+
+3
+00:00:16,000 --> 00:00:28,000
+Nuestro objetivo: recomendar el medio de pago con mayor probabilidad de aprobación y mínima fricción, para maximizar la conversión de este segmento.
+
+4
+00:00:28,000 --> 00:00:45,000
+¿Cómo lo hacemos? En el Step 1 calculamos puntajes por medio de pago considerando dos señales personales del usuario en los últimos 180 días: frecuencia de uso y tasa de aprobación.
+
+5
+00:00:45,000 --> 00:00:58,000
+La frecuencia proviene del historial de compras vía fraud-bank-approval. La aprobación se obtiene desde approval, y si hay errores, usamos un fallback configurado en Fury Config.
+
+6
+00:00:58,000 --> 00:01:08,000
+En próximos pasos exploraremos alternativas como modelos de Machine Learning o LLMs y nuevas señales para enriquecer la recomendación.
+
+7
+00:01:08,000 --> 00:01:20,000
+En el flujo general, si el usuario cumple las condiciones de High Value, ejecutamos esta solución y un experimento decide entre los modelos actuales y High Value para puntuar medios de pago.
+
+8
+00:01:20,000 --> 00:01:33,000
+Para usuarios que no son High Value, mantenemos el comportamiento actual definido por scoring_model_selector. No participan del nuevo experimento.
+
+9
+00:01:33,000 --> 00:01:45,000
+Medimos todo en DataDog: aplicabilidad y control de encendido para garantizar observabilidad y rollout seguro.
+
+10
+00:01:45,000 --> 00:01:55,000
+Fechas clave: 15 de septiembre, iniciativa lista. 16, demo con whitelist. 22, encendido en producción.
+
+11
+00:01:55,000 --> 00:02:00,000
+High Value: aprobación con mínima fricción para nuestros usuarios más valiosos.
